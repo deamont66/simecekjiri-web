@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Design tokens from the approved "Terminal" prototype */
+@theme {
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --color-ground: #0e1116; /* page background */
+  --color-window: #131820; /* terminal window */
+  --color-bar: #1a2029; /* title bar */
+  --color-line: #2a313c; /* borders, dashed rules */
+  --color-muted: #8b96a5; /* prompts, dates, comments */
+  --color-body: #b9c2ce; /* body text */
+  --color-bright: #e6ebf2; /* headings, emphasised text */
+  --color-accent: #f2b84b; /* amber */
+  --color-accent-hover: #ffd98a;
+  --color-ok: #7bd88f; /* green */
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    /* keep "C++" and "--" as separate characters, like a real terminal */
+    font-variant-ligatures: none;
+    background-color: var(--color-ground);
+  }
+  a {
+    color: var(--color-accent);
+  }
+  a:hover {
+    color: var(--color-accent-hover);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-ground);
+  }
+}
+
+/* Blinking cursor after the name; stays solid when reduced motion is preferred */
+@keyframes cursor-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+@utility cursor-blink {
+  animation: cursor-blink 1.1s steps(1, end) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

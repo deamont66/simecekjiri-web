@@ -1,0 +1,11 @@
+---
+import Base from "../../layouts/Base.astro";
+import CvPage from "../../components/CvPage.astro";
+import { t } from "../../i18n";
+
+const s = t("cs");
+---
+
+<Base locale="cs" title={s.meta.title} description={s.meta.description}>
+  <CvPage locale="cs" />
+</Base>
