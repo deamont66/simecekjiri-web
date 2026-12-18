@@ -51,7 +51,7 @@ export const en = {
   stats: [
     { value: "11+", label: "years of experience" },
     { value: "20+", label: "delivered projects" },
-    { value: "100k+", label: "concurrent users handled" },
+    { value: "10k+", label: "concurrent users handled" },
     { value: "1M+", label: "events per minute at peak" },
   ],
 
@@ -72,7 +72,7 @@ export const en = {
       dates: "2023-05 → 2024-12",
       title: "Engineering Manager",
       company: "Betsys",
-      text: "Retail IT for STS in Poland. Team of about 10, zero attrition, network grown to 1,500 terminals.",
+      text: "Retail IT for STS in Poland. Team of about 10, zero attrition, network grown to 2,000 terminals across 200 shops.",
     },
     {
       dates: "2022-03 → 2023-05",

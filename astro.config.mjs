@@ -33,6 +33,8 @@ export default defineConfig({
   devToolbar: { enabled: false },
   vite: {
     plugins: [tailwindcss()],
+    // keep small scripts in files too; the Content-Security-Policy blocks inline ones
+    build: { assetsInlineLimit: 0 },
     server: {
       // Inside Docker on macOS, native file events from bind mounts are not always
       // delivered, so poll instead (only when running via docker compose).
