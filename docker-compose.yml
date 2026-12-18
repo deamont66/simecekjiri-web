@@ -1,0 +1,19 @@
+# Local development with hot reload: `docker compose up`, then open http://localhost:4321
+services:
+  dev:
+    build:
+      context: .
+      target: dev
+    ports:
+      - "127.0.0.1:4321:4321"
+    volumes:
+      - .:/app
+      # keep the Linux node_modules from the image, not the host's
+      - node_modules:/app/node_modules
+    environment:
+      # enables polling file-watching in astro.config.mjs (reliable on macOS Docker Desktop)
+      DOCKER_DEV: "1"
+      ASTRO_TELEMETRY_DISABLED: "1"
+
+volumes:
+  node_modules:

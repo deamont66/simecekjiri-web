@@ -1,0 +1,15 @@
+---
+// Section heading styled as a shell command: "$ whoami".
+// Screen readers hear the plain section name (label) instead of the command.
+interface Props {
+  id: string;
+  command: string;
+  label: string;
+}
+const { id, command, label } = Astro.props;
+---
+
+<h2 id={id} class="m-0 mb-5 text-[15px] font-normal text-muted">
+  <span aria-hidden="true"><span class="text-ok">$</span>{" "}<span class="text-bright">{command}</span></span>
+  <span class="sr-only">{label}</span>
+</h2>

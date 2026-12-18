@@ -1,0 +1,122 @@
+---
+// Self-hosted JetBrains Mono (font-display: swap), Latin + Latin Extended (Czech) only
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-ext-400.css";
+import "@fontsource/jetbrains-mono/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-ext-700.css";
+import "../styles/global.css";
+// Preload the font files used at the top of the page (Latin regular + bold, and
+// bold Latin Extended for the "ř", "Š" and "č" in the name)
+import font400 from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-400-normal.woff2?url";
+import font700 from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2?url";
+import font700Ext from "@fontsource/jetbrains-mono/files/jetbrains-mono-latin-ext-700-normal.woff2?url";
+import { getImage } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { LOCALES, PROFILE, homePath, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Pages like 404 are not indexed and have no language alternates. */
+  noindex?: boolean;
+}
+
+const { locale, title, description, noindex = false } = Astro.props;
+const s = t(locale);
+const site = Astro.site!;
+const canonical = new URL(homePath(locale), site).href;
+const ogImage = new URL("/og.png", site).href;
+const personImage = await getImage({ src: portrait, width: 336, height: 336, format: "jpg" });
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: PROFILE.name,
+  jobTitle: s.person.jobTitle,
+  description: s.person.description,
+  url: new URL("/", site).href,
+  image: new URL(personImage.src, site).href,
+  email: `mailto:${PROFILE.email}`,
+  sameAs: [PROFILE.linkedin],
+  knowsLanguage: [
+    { "@type": "Language", name: "Czech", alternateName: "cs" },
+    { "@type": "Language", name: "Slovak", alternateName: "sk" },
+    { "@type": "Language", name: "English", alternateName: "en" },
+  ],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: PROFILE.locality,
+    addressCountry: PROFILE.country,
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Czech Technical University in Prague, Faculty of Information Technology",
+  },
+};
+// "<" escaped so the JSON can never close the script element
+const jsonLdText = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang={s.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+    <meta name="theme-color" content="#0E1116" />
+    <meta name="color-scheme" content="dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={font700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={font700Ext} as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={canonical} />
+          {LOCALES.map((l) => (
+            <link rel="alternate" hreflang={l} href={new URL(homePath(l), site).href} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={new URL(homePath("en"), site).href} />
+
+          <meta property="og:type" content="profile" />
+          <meta property="og:site_name" content={PROFILE.name} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:locale" content={s.ogLocale} />
+          {LOCALES.filter((l) => l !== locale).map((l) => (
+            <meta property="og:locale:alternate" content={t(l).ogLocale} />
+          ))}
+          <meta property="og:image" content={ogImage} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={s.meta.ogImageAlt} />
+          <meta property="profile:first_name" content="Jiří" />
+          <meta property="profile:last_name" content="Šimeček" />
+
+          <meta name="twitter:card" content="summary_large_image" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={ogImage} />
+          <meta name="twitter:image:alt" content={s.meta.ogImageAlt} />
+
+          <script type="application/ld+json" set:html={jsonLdText} />
+        </>
+      )
+    }
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body class="bg-ground font-mono text-body antialiased">
+    <slot />
+  </body>
+</html>
