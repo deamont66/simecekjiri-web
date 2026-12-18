@@ -117,7 +117,7 @@ const navLink =
         <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-0">
           {
             s.stats.map((stat) => (
-              <li class="rounded-lg border border-line p-5">
+              <li data-reveal class="rounded-lg border border-line p-5">
                 <div class="text-4xl leading-tight font-bold text-accent">{stat.value}</div>
                 <div class="mt-1.5 text-sm leading-normal">{stat.label}</div>
               </li>
@@ -131,7 +131,7 @@ const navLink =
         <ol class="m-0 list-none border-t border-dashed border-line p-0">
           {
             s.career.map((job) => (
-              <li class="flex flex-wrap gap-x-7 gap-y-1 border-b border-dashed border-line py-3.5 text-[15px] leading-[1.6]">
+              <li data-reveal class="flex flex-wrap gap-x-7 gap-y-1 border-b border-dashed border-line py-3.5 text-[15px] leading-[1.6]">
                 <div class="flex-[0_0_170px] text-muted">{job.dates}</div>
                 <div class="min-w-0 flex-[1_1_420px]">
                   <strong class="font-bold text-bright">{job.title}</strong>{" "}
@@ -152,7 +152,7 @@ const navLink =
         >
           {
             s.skills.map((group) => (
-              <div>
+              <div data-reveal>
                 <dt class="text-ok">{group.dir}</dt>
                 <dd class="m-0 text-bright">{group.items}</dd>
               </div>
@@ -163,7 +163,7 @@ const navLink =
 
       <section id="contact" aria-labelledby="contact-h" class="scroll-mt-4">
         <Cmd id="contact-h" command="contact --open" label={s.a11y.sectionContact} />
-        <div class="flex flex-wrap gap-3">
+        <div data-reveal class="flex flex-wrap gap-3">
           <a
             href={`mailto:${PROFILE.email}`}
             class="inline-flex min-h-11 items-center rounded-lg bg-accent px-[22px] py-[15px] text-[15px] font-bold text-ground no-underline hover:bg-accent-hover hover:text-ground"
@@ -178,8 +178,10 @@ const navLink =
             {PROFILE.linkedinLabel}
           </a>
         </div>
-        <p class="mt-5 mb-0 text-sm text-muted">{s.contact.footnote}</p>
+        <p data-reveal class="mt-5 mb-0 text-sm text-muted">{s.contact.footnote}</p>
       </section>
     </main>
   </div>
 </div>
+
+<script src="../scripts/reveal.ts"></script>
