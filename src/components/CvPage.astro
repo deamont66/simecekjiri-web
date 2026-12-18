@@ -1,0 +1,185 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { LOCALES, PROFILE, homePath, t, type Locale } from "../i18n";
+import Cmd from "./Cmd.astro";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const s = t(locale);
+
+const langLabel: Record<Locale, string> = { en: "EN", cs: "CZ" };
+const navLink =
+  "inline-flex min-h-11 items-center py-3 text-body no-underline hover:text-accent-hover";
+---
+
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:rounded-md focus:bg-accent focus:px-4 focus:py-3 focus:font-bold focus:text-ground"
+>
+  {s.a11y.skipLink}
+</a>
+
+<div class="px-3 pt-6 pb-12 sm:px-6 sm:pt-10 sm:pb-16">
+  <div class="mx-auto max-w-[1040px] overflow-hidden rounded-xl border border-line bg-window">
+    <header
+      class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line bg-bar px-5 py-1.5 text-sm"
+    >
+      <div class="text-muted">{s.nav.prompt}</div>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+        <nav aria-label={s.a11y.mainNav}>
+          <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
+            <li><a href="#experience" class={navLink}>{s.nav.experience}</a></li>
+            <li><a href="#skills" class={navLink}>{s.nav.skills}</a></li>
+            <li><a href="#contact" class={navLink}>{s.nav.contact}</a></li>
+            <li>
+              <a
+                href={PROFILE.cvPath}
+                class="inline-flex min-h-11 items-center py-3 no-underline"
+                title={s.a11y.cvLinkTitle}
+                hreflang="en"
+                type="application/pdf"
+              >
+                {s.nav.cv}
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label={s.a11y.langNav}>
+          <ul class="m-0 flex list-none items-center p-0 text-muted">
+            {
+              LOCALES.map((l, i) => (
+                <li class="flex items-center">
+                  {i > 0 && <span aria-hidden="true">/</span>}
+                  {l === locale ? (
+                    <a
+                      href={homePath(l)}
+                      lang={l}
+                      hreflang={l}
+                      aria-current="page"
+                      class="inline-flex min-h-11 min-w-11 items-center justify-center px-1 font-bold text-accent no-underline"
+                    >
+                      {langLabel[l]}
+                    </a>
+                  ) : (
+                    <a
+                      href={homePath(l)}
+                      lang={l}
+                      hreflang={l}
+                      class="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-body no-underline hover:text-accent-hover"
+                    >
+                      {langLabel[l]}
+                    </a>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="flex flex-col gap-16 px-5 pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14">
+      <section aria-labelledby="about-h">
+        <Cmd id="about-h" command="whoami" label={s.a11y.sectionAbout} />
+        <div class="flex flex-wrap items-center gap-9">
+          <Picture
+            src={portrait}
+            alt={s.a11y.portraitAlt}
+            width={168}
+            height={168}
+            densities={[1, 2]}
+            formats={["avif", "webp"]}
+            fallbackFormat="jpg"
+            quality={80}
+            loading="eager"
+            fetchpriority="high"
+            pictureAttributes={{ class: "shrink-0" }}
+            class="size-[168px] shrink-0 rounded-xl border border-line object-cover object-[50%_10%]"
+          />
+          <div class="min-w-0 flex-[1_1_480px]">
+            <h1
+              class="m-0 text-[clamp(34px,5.5vw,60px)] leading-[1.05] font-bold tracking-[-0.02em] text-bright"
+            >
+              {PROFILE.name}<span class="cursor-blink text-accent" aria-hidden="true">_</span>
+            </h1>
+            <p class="mt-3.5 mb-0 text-[17px] text-ok">{s.hero.tagline}</p>
+            <p class="mt-[18px] mb-0 max-w-[620px] text-base leading-[1.7]">{s.hero.intro}</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="stats-h">
+        <Cmd id="stats-h" command="stats --career" label={s.a11y.sectionStats} />
+        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-0">
+          {
+            s.stats.map((stat) => (
+              <li class="rounded-lg border border-line p-5">
+                <div class="text-4xl leading-tight font-bold text-accent">{stat.value}</div>
+                <div class="mt-1.5 text-sm leading-normal">{stat.label}</div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section id="experience" aria-labelledby="experience-h" class="scroll-mt-4">
+        <Cmd id="experience-h" command="git log --career --oneline" label={s.a11y.sectionExperience} />
+        <ol class="m-0 list-none border-t border-dashed border-line p-0">
+          {
+            s.career.map((job) => (
+              <li class="flex flex-wrap gap-x-7 gap-y-1 border-b border-dashed border-line py-3.5 text-[15px] leading-[1.6]">
+                <div class="flex-[0_0_170px] text-muted">{job.dates}</div>
+                <div class="min-w-0 flex-[1_1_420px]">
+                  <strong class="font-bold text-bright">{job.title}</strong>{" "}
+                  <span class="text-accent">@ {job.company}</span>
+                  <br />
+                  {job.text}
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-h" class="scroll-mt-4">
+        <Cmd id="skills-h" command="ls skills/" label={s.a11y.sectionSkills} />
+        <dl
+          class="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-x-10 gap-y-5 text-[15px] leading-[1.7]"
+        >
+          {
+            s.skills.map((group) => (
+              <div>
+                <dt class="text-ok">{group.dir}</dt>
+                <dd class="m-0 text-bright">{group.items}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-h" class="scroll-mt-4">
+        <Cmd id="contact-h" command="contact --open" label={s.a11y.sectionContact} />
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            class="inline-flex min-h-11 items-center rounded-lg bg-accent px-[22px] py-[15px] text-[15px] font-bold text-ground no-underline hover:bg-accent-hover hover:text-ground"
+          >
+            {PROFILE.email}
+          </a>
+          <a
+            href={PROFILE.linkedin}
+            rel="me noopener"
+            class="inline-flex min-h-11 items-center rounded-lg border border-accent px-[22px] py-3.5 text-[15px] no-underline"
+          >
+            {PROFILE.linkedinLabel}
+          </a>
+        </div>
+        <p class="mt-5 mb-0 text-sm text-muted">{s.contact.footnote}</p>
+      </section>
+    </main>
+  </div>
+</div>
