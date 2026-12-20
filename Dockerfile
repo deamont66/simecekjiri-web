@@ -16,6 +16,10 @@ CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "4321"]
 # ---- build: static site + pre-compressed .br/.gz copies ----
 FROM deps AS build
 ENV ASTRO_TELEMETRY_DISABLED=1
+# Analytics settings come from the committed .env. A build arg overrides them,
+# e.g. `--build-arg PUBLIC_POSTHOG_KEY=` builds the site without analytics.
+ARG PUBLIC_POSTHOG_KEY
+ARG PUBLIC_POSTHOG_HOST
 COPY . .
 RUN npm run build && npm run precompress
 

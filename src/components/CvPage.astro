@@ -1,8 +1,10 @@
 ---
 import { Picture } from "astro:assets";
 import portrait from "../assets/portrait.jpg";
-import { LOCALES, PROFILE, homePath, t, type Locale } from "../i18n";
+import { LOCALES, PROFILE, homePath, switchPath, t, type Locale } from "../i18n";
 import Cmd from "./Cmd.astro";
+import Consent from "./Consent.astro";
+import { ANALYTICS_ENABLED } from "../scripts/config";
 
 interface Props {
   locale: Locale;
@@ -12,8 +14,11 @@ const { locale } = Astro.props;
 const s = t(locale);
 
 const langLabel: Record<Locale, string> = { en: "EN", cs: "CZ" };
-const navLink =
-  "inline-flex min-h-11 items-center py-3 text-body no-underline hover:text-accent-hover";
+// Section links only from the width where the whole title bar still fits on
+// one row (the Czech labels are the longer ones); below it the page is one
+// short scroll anyway.
+const sectionItem = "hidden min-[760px]:block";
+const navLink = "inline-flex min-h-11 items-center py-3 text-body no-underline hover:text-accent-hover";
 ---
 
 <a
@@ -23,25 +28,29 @@ const navLink =
   {s.a11y.skipLink}
 </a>
 
-<div class="px-3 pt-6 pb-12 sm:px-6 sm:pt-10 sm:pb-16">
+<div class="px-2 pt-2 pb-8 sm:px-6 sm:pt-10 sm:pb-16">
   <div class="mx-auto max-w-[1040px] overflow-hidden rounded-xl border border-line bg-window">
+    {/* Title bar: always one row. Phones: "~/cv" left, CV + language right. */}
     <header
-      class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line bg-bar px-5 py-1.5 text-sm"
+      class="flex items-center justify-between gap-x-3 border-b border-line bg-bar px-3 text-sm sm:gap-x-6 sm:px-5 sm:py-1.5"
     >
-      <div class="text-muted">{s.nav.prompt}</div>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+      <div class="min-w-0 truncate text-muted">
+        <span class="max-sm:hidden">{s.nav.promptHost} </span>{s.nav.promptPath}
+      </div>
+      <div class="flex shrink-0 items-center gap-x-4 sm:gap-x-6">
         <nav aria-label={s.a11y.mainNav}>
-          <ul class="m-0 flex list-none flex-wrap gap-x-6 gap-y-1 p-0">
-            <li><a href="#experience" class={navLink}>{s.nav.experience}</a></li>
-            <li><a href="#skills" class={navLink}>{s.nav.skills}</a></li>
-            <li><a href="#contact" class={navLink}>{s.nav.contact}</a></li>
+          <ul class="m-0 flex list-none items-center gap-x-6 p-0">
+            <li class={sectionItem}><a href="#experience" class={navLink}>{s.nav.experience}</a></li>
+            <li class={sectionItem}><a href="#skills" class={navLink}>{s.nav.skills}</a></li>
+            <li class={sectionItem}><a href="#contact" class={navLink}>{s.nav.contact}</a></li>
             <li>
               <a
                 href={PROFILE.cvPath}
-                class="inline-flex min-h-11 items-center py-3 no-underline"
+                class="inline-flex min-h-11 items-center py-3 whitespace-nowrap no-underline"
                 title={s.a11y.cvLinkTitle}
                 hreflang="en"
                 type="application/pdf"
+                data-track="cv_downloaded"
               >
                 {s.nav.cv}
               </a>
@@ -60,15 +69,17 @@ const navLink =
                       lang={l}
                       hreflang={l}
                       aria-current="page"
+                      data-lang-switch={l}
                       class="inline-flex min-h-11 min-w-11 items-center justify-center px-1 font-bold text-accent no-underline"
                     >
                       {langLabel[l]}
                     </a>
                   ) : (
                     <a
-                      href={homePath(l)}
+                      href={switchPath(l)}
                       lang={l}
                       hreflang={l}
+                      data-lang-switch={l}
                       class="inline-flex min-h-11 min-w-11 items-center justify-center px-1 text-body no-underline hover:text-accent-hover"
                     >
                       {langLabel[l]}
@@ -82,44 +93,72 @@ const navLink =
       </div>
     </header>
 
-    <main id="main" class="flex flex-col gap-16 px-5 pt-10 pb-12 sm:px-10 sm:pt-12 sm:pb-14">
-      <section aria-labelledby="about-h">
+    <main
+      id="main"
+      class="flex flex-col gap-10 px-4 pt-5 pb-10 sm:gap-16 sm:px-10 sm:pt-12 sm:pb-14"
+    >
+      <section id="about" aria-labelledby="about-h" class="scroll-mt-4">
         <Cmd id="about-h" command="whoami" label={s.a11y.sectionAbout} />
-        <div class="flex flex-wrap items-center gap-9">
+        {/* Phones: small portrait beside name + tagline, intro below at full width.
+            From sm: large portrait beside the whole text block. */}
+        <div
+          class="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-4 sm:flex sm:flex-wrap sm:gap-9"
+        >
           <Picture
             src={portrait}
             alt={s.a11y.portraitAlt}
             width={168}
             height={168}
-            densities={[1, 2]}
+            widths={[168, 240, 336]}
+            sizes="(min-width: 640px) 168px, 76px"
             formats={["avif", "webp"]}
             fallbackFormat="jpg"
             quality={80}
             loading="eager"
             fetchpriority="high"
             pictureAttributes={{ class: "shrink-0" }}
-            class="size-[168px] shrink-0 rounded-xl border border-line object-cover object-[50%_10%]"
+            class="size-[76px] shrink-0 rounded-lg border border-line object-cover object-[50%_10%] sm:size-[168px] sm:rounded-xl"
           />
-          <div class="min-w-0 flex-[1_1_480px]">
-            <h1
-              class="m-0 text-[clamp(34px,5.5vw,60px)] leading-[1.05] font-bold tracking-[-0.02em] text-bright"
+          <div class="contents sm:block sm:min-w-0 sm:flex-[1_1_300px]">
+            <div class="min-w-0">
+              <h1
+                class="m-0 text-[length:clamp(22px,calc((100vw-148px)/7.6),40px)] leading-[1.05] font-bold tracking-[-0.02em] whitespace-nowrap text-bright sm:text-[length:clamp(34px,5.5vw,60px)] sm:whitespace-normal"
+              >
+                {PROFILE.name}<span class="cursor-blink text-accent" aria-hidden="true">_</span>
+              </h1>
+              <p class="mt-2 mb-0 text-sm leading-snug text-ok sm:mt-3.5 sm:text-[17px]">
+                {
+                  /* break only between the roles, never inside "full-stack" */
+                  s.hero.tagline.split(" · ").map((role, i, roles) => (
+                    <>
+                      {i > 0 && " "}
+                      <span class="whitespace-nowrap">{i < roles.length - 1 ? `${role} ·` : role}</span>
+                    </>
+                  ))
+                }
+              </p>
+            </div>
+            <p
+              class="col-span-2 m-0 max-w-[620px] text-[15px] leading-[1.65] sm:mt-[18px] sm:text-base sm:leading-[1.7]"
             >
-              {PROFILE.name}<span class="cursor-blink text-accent" aria-hidden="true">_</span>
-            </h1>
-            <p class="mt-3.5 mb-0 text-[17px] text-ok">{s.hero.tagline}</p>
-            <p class="mt-[18px] mb-0 max-w-[620px] text-base leading-[1.7]">{s.hero.intro}</p>
+              {s.hero.intro}
+            </p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="stats-h">
+      <section id="stats" aria-labelledby="stats-h" class="scroll-mt-4">
         <Cmd id="stats-h" command="stats --career" label={s.a11y.sectionStats} />
-        <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4 p-0">
+        <ul
+          class="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:grid-cols-4"
+        >
           {
             s.stats.map((stat) => (
-              <li data-reveal class="rounded-lg border border-line p-5">
-                <div class="text-4xl leading-tight font-bold text-accent">{stat.value}</div>
-                <div class="mt-1.5 text-sm leading-normal">{stat.label}</div>
+              <li data-reveal class="rounded-lg border border-line p-4 sm:p-5">
+                <div class="text-3xl leading-tight font-bold text-accent sm:text-4xl">{stat.value}</div>
+                <div class="mt-1 text-[13px] leading-snug sm:mt-1.5 sm:text-sm sm:leading-normal">
+                  {stat.label}
+                </div>
               </li>
             ))
           }
@@ -131,9 +170,12 @@ const navLink =
         <ol class="m-0 list-none border-t border-dashed border-line p-0">
           {
             s.career.map((job) => (
-              <li data-reveal class="flex flex-wrap gap-x-7 gap-y-1 border-b border-dashed border-line py-3.5 text-[15px] leading-[1.6]">
-                <div class="flex-[0_0_170px] text-muted">{job.dates}</div>
-                <div class="min-w-0 flex-[1_1_420px]">
+              <li
+                data-reveal
+                class="flex flex-col gap-y-0.5 border-b border-dashed border-line py-3 text-[15px] leading-[1.6] sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:py-3.5"
+              >
+                <div class="text-[13px] text-muted sm:flex-[0_0_170px] sm:text-[15px]">{job.dates}</div>
+                <div class="min-w-0 sm:flex-[1_1_420px]">
                   <strong class="font-bold text-bright">{job.title}</strong>{" "}
                   <span class="text-accent">@ {job.company}</span>
                   <br />
@@ -148,7 +190,7 @@ const navLink =
       <section id="skills" aria-labelledby="skills-h" class="scroll-mt-4">
         <Cmd id="skills-h" command="ls skills/" label={s.a11y.sectionSkills} />
         <dl
-          class="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-x-10 gap-y-5 text-[15px] leading-[1.7]"
+          class="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(260px,100%),1fr))] gap-x-10 gap-y-4 text-[15px] leading-[1.7] sm:gap-y-5"
         >
           {
             s.skills.map((group) => (
@@ -166,14 +208,18 @@ const navLink =
         <div data-reveal class="flex flex-wrap gap-3">
           <a
             href={`mailto:${PROFILE.email}`}
-            class="inline-flex min-h-11 items-center rounded-lg bg-accent px-[22px] py-[15px] text-[15px] font-bold text-ground no-underline hover:bg-accent-hover hover:text-ground"
+            data-track="contact_clicked"
+            data-track-method="email"
+            class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-[22px] py-[15px] text-[15px] font-bold text-ground no-underline hover:bg-accent-hover hover:text-ground sm:w-auto"
           >
             {PROFILE.email}
           </a>
           <a
             href={PROFILE.linkedin}
             rel="me noopener"
-            class="inline-flex min-h-11 items-center rounded-lg border border-accent px-[22px] py-3.5 text-[15px] no-underline"
+            data-track="contact_clicked"
+            data-track-method="linkedin"
+            class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-accent px-[22px] py-3.5 text-[15px] no-underline sm:w-auto"
           >
             {PROFILE.linkedinLabel}
           </a>
@@ -181,7 +227,63 @@ const navLink =
         <p data-reveal class="mt-5 mb-0 text-sm text-muted">{s.contact.footnote}</p>
       </section>
     </main>
+    {
+      /* Re-opens the cookie settings; hidden until src/scripts/consent.ts runs (no dead button without JS) */
+      ANALYTICS_ENABLED && (
+        <footer data-consent-footer hidden class="flex justify-end border-t border-line px-4 text-xs sm:px-10">
+          <button
+            type="button"
+            data-cookie-settings
+            class="inline-flex min-h-11 cursor-pointer items-center border-0 bg-transparent p-0 font-mono text-xs text-muted hover:text-bright"
+          >
+            <span aria-hidden="true" class="mr-[1ch]">#</span>{s.consent.footerLink}
+          </button>
+        </footer>
+      )
+    }
   </div>
 </div>
 
+{
+  /* "This page is also in <language>" panel, one per other language, in that
+     language. Inert until src/scripts/locale-suggest.ts decides to show it, so
+     visitors without JavaScript never see it. */
+  LOCALES.filter((l) => l !== locale).map((l) => {
+    const offer = t(l).localeSuggest;
+    return (
+      <template data-locale-suggest={l}>
+        <section class="locale-suggest" lang={l} aria-label={offer.label} data-state="out">
+          <p class="m-0 text-[13px] leading-snug text-bright" role="status">
+            <span class="text-muted" aria-hidden="true"># </span>
+            <span data-locale-suggest-text>{offer.text}</span>
+          </p>
+          <div class="mt-2.5 flex flex-wrap gap-2">
+            <a
+              href={switchPath(l)}
+              hreflang={l}
+              data-lang-switch={l}
+              class="inline-flex min-h-11 flex-[1_1_auto] items-center justify-center rounded-md bg-accent px-2.5 text-xs font-bold sm:px-3 sm:text-[13px] whitespace-nowrap text-ground no-underline hover:bg-accent-hover hover:text-ground"
+            >
+              {/* below 360 px the short label keeps both buttons on one row; screen readers get the full one */}
+              <span aria-hidden="true" class="min-[360px]:hidden">{offer.switchShort}</span>
+              <span class="max-[359px]:sr-only">{offer.switch}</span>
+            </a>
+            <button
+              type="button"
+              data-locale-keep
+              class="inline-flex min-h-11 flex-[1_1_auto] cursor-pointer items-center justify-center rounded-md border border-line bg-transparent px-2.5 font-mono text-xs sm:px-3 sm:text-[13px] whitespace-nowrap text-body hover:border-muted hover:text-bright"
+            >
+              <span aria-hidden="true" class="min-[360px]:hidden">{offer.stayShort}</span>
+              <span class="max-[359px]:sr-only">{offer.stay}</span>
+            </button>
+          </div>
+        </section>
+      </template>
+    );
+  })
+}
+
 <script src="../scripts/reveal.ts"></script>
+<script src="../scripts/locale.ts"></script>
+<script src="../scripts/locale-suggest.ts"></script>
+{ANALYTICS_ENABLED && <Consent locale={locale} />}

@@ -1,5 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
+  // e2e/ has its own dependencies (Playwright) and runs in its own container
+  "exclude": ["dist", "e2e"]
 }

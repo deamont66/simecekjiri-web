@@ -1,0 +1,112 @@
+---
+// Cookie bar + settings dialog as inert <template>s, and the analytics script
+// that shows them (src/scripts/analytics.ts -> consent.ts). Rendered by
+// CvPage.astro only when a PostHog key is configured: no key, no bar, no
+// analytics code at all.
+import { PROFILE, t, type Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const c = t(Astro.props.locale).consent;
+
+// The privacy notice's {name} and {email} come from PROFILE, not from the copy.
+const privacy = c.privacyText.split(/(\{name\}|\{email\})/);
+
+// Reject and Accept look the same and are equally easy: one click each. All
+// three fit one row from 320 px, so the bar stays within ~30% of a small phone.
+const choice =
+  "inline-flex min-h-11 flex-[1_1_0] cursor-pointer items-center justify-center rounded-md border border-accent bg-transparent px-2.5 font-mono text-[13px] font-bold whitespace-nowrap text-accent hover:bg-accent hover:text-ground sm:flex-none sm:px-4";
+const quiet =
+  "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent px-2 font-mono text-[13px] whitespace-nowrap text-muted underline underline-offset-4 hover:text-bright";
+const dialogButton =
+  "inline-flex min-h-11 flex-[1_1_auto] cursor-pointer items-center justify-center rounded-md border border-accent px-4 font-mono text-[13px] font-bold whitespace-nowrap sm:flex-none";
+---
+
+<template data-consent-template>
+  <section class="consent-bar" data-consent-bar aria-label={c.barLabel} data-state="out">
+    <div class="mx-auto flex max-w-[1040px] flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-6">
+      <p class="consent-bar__text m-0 text-[13px] leading-snug text-body sm:flex-1">
+        <span class="text-muted" aria-hidden="true"># </span>{c.barText}
+      </p>
+      <div class="flex shrink-0 flex-wrap items-center gap-1.5 sm:gap-2">
+        <button type="button" data-consent-action="reject" class={choice}>{c.reject}</button>
+        <button type="button" data-consent-action="accept" class={choice}>{c.accept}</button>
+        <button type="button" data-consent-action="settings" class={quiet}>{c.settings}</button>
+      </div>
+    </div>
+  </section>
+</template>
+
+<template data-consent-dialog-template>
+  <dialog class="consent-dialog" aria-labelledby="consent-title">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="consent-title" class="m-0 pt-2.5 text-base font-bold text-bright">
+        <span class="text-ok" aria-hidden="true">$ </span>{c.settingsTitle}
+      </h2>
+      <button
+        type="button"
+        data-consent-action="close"
+        aria-label={c.close}
+        class="-mt-1 -mr-2 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent font-mono text-xl text-muted hover:text-bright"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <p class="mt-2 mb-0 text-sm leading-relaxed">{c.settingsIntro}</p>
+
+    <fieldset class="mt-5 rounded-lg border border-line px-4 pt-1 pb-3">
+      <legend class="px-1 text-sm font-bold text-ok">{c.necessaryTitle}</legend>
+      <label class="flex min-h-11 items-center gap-3 text-sm text-muted">
+        <input type="checkbox" checked disabled class="size-4 accent-accent" />
+        {c.necessaryState}
+      </label>
+      <p class="m-0 text-[13px] leading-relaxed">{c.necessaryText}</p>
+    </fieldset>
+
+    <fieldset class="mt-4 rounded-lg border border-line px-4 pt-1 pb-3">
+      <legend class="px-1 text-sm font-bold text-ok">{c.analyticsTitle}</legend>
+      <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-bright">
+        <input type="checkbox" name="analytics" aria-describedby="consent-analytics-text" class="size-4 accent-accent" />
+        {c.analyticsToggle}
+      </label>
+      <p id="consent-analytics-text" class="m-0 text-[13px] leading-relaxed">{c.analyticsText}</p>
+    </fieldset>
+
+    <section class="mt-4" aria-labelledby="consent-privacy-title">
+      <h3 id="consent-privacy-title" class="m-0 text-sm font-bold text-ok">{c.privacyTitle}</h3>
+      <p class="mt-1 mb-0 text-[13px] leading-relaxed" data-consent-privacy>
+        {
+          privacy.map((part) =>
+            part === "{name}" ? (
+              PROFILE.name
+            ) : part === "{email}" ? (
+              <a href={`mailto:${PROFILE.email}`} class="whitespace-nowrap">{PROFILE.email}</a>
+            ) : (
+              part
+            ),
+          )
+        }
+      </p>
+    </section>
+
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button
+        type="button"
+        data-consent-action="save"
+        class={`${dialogButton} bg-accent text-ground hover:border-accent-hover hover:bg-accent-hover`}
+      >
+        {c.save}
+      </button>
+      <button type="button" data-consent-action="accept" class={`${dialogButton} bg-transparent text-accent hover:bg-accent hover:text-ground`}>
+        {c.acceptAll}
+      </button>
+      <button type="button" data-consent-action="reject" class={`${dialogButton} bg-transparent text-accent hover:bg-accent hover:text-ground`}>
+        {c.rejectAll}
+      </button>
+    </div>
+  </dialog>
+</template>
+
+<script src="../scripts/analytics.ts"></script>
