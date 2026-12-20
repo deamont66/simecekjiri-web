@@ -17,15 +17,16 @@ export default defineConfig({
     inlineStylesheets: "never",
   },
   i18n: {
-    locales: ["en", "cs"],
-    defaultLocale: "en",
+    // Czech at "/", English at "/en/" (a .cz domain: Czech is the expected default)
+    locales: ["cs", "en"],
+    defaultLocale: "cs",
     routing: { prefixDefaultLocale: false },
   },
   integrations: [
     sitemap({
       i18n: {
-        defaultLocale: "en",
-        locales: { en: "en", cs: "cs" },
+        defaultLocale: "cs",
+        locales: { cs: "cs", en: "en" },
       },
       filter: (page) => !page.includes("/404"),
     }),

@@ -9,11 +9,19 @@ dist/
 npm-debug.log*
 *.log
 
-# environment
-.env
+# environment: .env holds public build defaults and is committed; .env.* are local
 .env.*
 
 # editors / OS
 .DS_Store
 .vscode/
 .idea/
+
+# Playwright (e2e/): dependencies, results and screenshots
+e2e/node_modules/
+e2e/test-results/
+e2e/playwright-report/
+e2e/screenshots/
+
+# wrangler dev state
+.wrangler/

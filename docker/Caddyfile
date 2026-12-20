@@ -14,7 +14,11 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		Cross-Origin-Opener-Policy "same-origin"
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+		# Same string as public/_headers (scripts/verify-dist.mjs checks it). connect-src: PostHog's hosts
+		# (EU ingestion and the asset host serving the project config as JSON, src/scripts/posthog.ts);
+		# a wildcard, so a change of PostHog host or region does not need a CSP change.
+		# PostHog's scripts are bundled, so script-src stays 'self'.
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.posthog.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
 		# Only takes effect when the site is reached over HTTPS (via the TLS proxy in front).
 		Strict-Transport-Security "max-age=31536000"
 		-Server
@@ -25,8 +29,78 @@
 	root * /srv
 	import security_headers
 
-	# Cloudflare-only config file copied from public/; not a page
+	# Cloudflare-only config files copied from public/; not pages
 	respond /_headers 404
+	respond /_redirects 404
+
+	# Czech used to live at /cs/; it is at / now (public/_redirects on Cloudflare)
+	@oldCzech path /cs /cs/
+	redir @oldCzech /{?query} 301
+
+	# Language of "/" (src/worker.ts on Cloudflare; the rule is spelled out in
+	# pickLocale() in src/i18n/resolve.ts). "/" is Czech.
+	# 1. `?lang=cs|en` (exactly one `lang` parameter; links to Czech are "/?lang=cs"):
+	#    stores the choice in the `lang` cookie; cs = the Czech page right here
+	#    (no redirect, it would loop back to /en/ with cookies blocked),
+	#    en = 302 to /en/ without the parameter.
+	# 2. otherwise send a visitor to /en/ when the `lang` cookie says "en", or
+	#    when there is no `lang` cookie and the browser's first language is
+	#    neither Czech nor Slovak. No Accept-Language at all (crawlers) stays on Czech.
+	@home {
+		method GET HEAD
+		path /
+	}
+	@pickCzech {
+		method GET HEAD
+		path /
+		expression {http.request.uri.query.lang} == "cs"
+	}
+	@pickEnglish {
+		method GET HEAD
+		path /
+		expression {http.request.uri.query.lang} == "en"
+	}
+	@choseEnglish {
+		method GET HEAD
+		path /
+		header_regexp Cookie (^|;)\s*lang\s*=\s*en\s*(;|$)
+		not expression {http.request.uri.query.lang} in ["cs", "en"]
+	}
+	@foreignBrowser {
+		method GET HEAD
+		path /
+		header_regexp Accept-Language \S
+		not header_regexp Accept-Language (?i)^\s*(cs|sk)([-_;,\s]|$)
+		not header_regexp Cookie (^|;)\s*lang\s*=\s*(cs|en)\s*(;|$)
+		not expression {http.request.uri.query.lang} in ["cs", "en"]
+	}
+	# Secure cookie when the TLS proxy in front says the visit is over https
+	map {header.X-Forwarded-Proto} {lang_cookie_secure} {
+		https "; Secure"
+		default ""
+	}
+	header @home Vary "Accept-Language, Cookie"
+	header @pickCzech {
+		Set-Cookie "lang=cs; Path=/; Max-Age=31536000; SameSite=Lax{lang_cookie_secure}"
+		Cache-Control "private, no-store"
+	}
+	handle @pickEnglish {
+		header Set-Cookie "lang=en; Path=/; Max-Age=31536000; SameSite=Lax{lang_cookie_secure}"
+		header Cache-Control "private, no-store"
+		# route: run in this order (redir would otherwise come before uri)
+		route {
+			uri query -lang
+			redir * /en/{?query} 302
+		}
+	}
+	handle @choseEnglish {
+		header Cache-Control "private, no-store"
+		redir * /en/{?query} 302
+	}
+	handle @foreignBrowser {
+		header Cache-Control "private, no-store"
+		redir * /en/{?query} 302
+	}
 
 	# Container healthcheck
 	handle /healthz {
@@ -39,11 +113,14 @@
 	header @immutable Cache-Control "public, max-age=31536000, immutable"
 
 	# HTML: always revalidate, so copy changes show up immediately.
-	@html path / /cs /cs/ *.html
+	@html {
+		path / /en /en/ *.html
+		not expression path('/') && {http.request.uri.query.lang} == "cs"
+	}
 	header @html Cache-Control "public, max-age=0, must-revalidate"
 
 	# Everything else in public/ (PDF, OG image, favicons, robots, sitemap): one day.
-	@static not path / /cs /cs/ *.html /_astro/* /healthz
+	@static not path / /en /en/ *.html /_astro/* /healthz
 	header @static Cache-Control "public, max-age=86400"
 
 	encode zstd gzip

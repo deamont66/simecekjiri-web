@@ -1,0 +1,9 @@
+{
+  "name": "simecekjiri-web-e2e",
+  "private": true,
+  "type": "module",
+  "description": "Browser tests, run in the Playwright Docker image (task e2e). Not part of the site build.",
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

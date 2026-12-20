@@ -85,7 +85,8 @@ const jsonLdText = JSON.stringify(jsonLd).replace(/</g, "\\u003c");
           {LOCALES.map((l) => (
             <link rel="alternate" hreflang={l} href={new URL(homePath(l), site).href} />
           ))}
-          <link rel="alternate" hreflang="x-default" href={new URL(homePath("en"), site).href} />
+          {/* "/" picks the language from the browser (src/worker.ts), so it is also x-default */}
+          <link rel="alternate" hreflang="x-default" href={new URL("/", site).href} />
 
           <meta property="og:type" content="profile" />
           <meta property="og:site_name" content={PROFILE.name} />
