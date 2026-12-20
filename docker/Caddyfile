@@ -25,6 +25,9 @@
 	root * /srv
 	import security_headers
 
+	# Cloudflare-only config file copied from public/; not a page
+	respond /_headers 404
+
 	# Container healthcheck
 	handle /healthz {
 		header Cache-Control "no-store"

@@ -1,0 +1,60 @@
+# Runs on every push and pull request: type-check, build, check the built site,
+# and build the production Docker image. Deployment is done by Cloudflare
+# (Workers Builds, connected to this repository), not by this workflow.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  site:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Type-check and build
+        run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: "1"
+      - name: Check the built site
+        run: npm test
+      - name: Check Cloudflare config
+        run: npx --yes wrangler@4 deploy --dry-run
+
+  docker:
+    name: Production image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t simecekjiri-web .
+      - name: Smoke test
+        run: |
+          docker run -d --name web -p 8080:8080 simecekjiri-web
+          for i in $(seq 30); do curl -fs http://localhost:8080/healthz && break; sleep 1; done
+          check() { code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$1"); echo "$1 $code"; [ "$code" = "$2" ]; }
+          check / 200
+          check /cs/ 200
+          check /jiri-simecek-cv.pdf 200
+          check /cs 308
+          check /does-not-exist 404
+          check /_headers 404
+          curl -sI http://localhost:8080/ | grep -qi '^content-security-policy:'
+      - name: Container logs
+        if: failure()
+        run: docker logs web
