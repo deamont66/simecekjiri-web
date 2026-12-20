@@ -14,6 +14,12 @@ services:
       # enables polling file-watching in astro.config.mjs (reliable on macOS Docker Desktop)
       DOCKER_DEV: "1"
       ASTRO_TELEMETRY_DISABLED: "1"
+      # Analytics defaults are in .env; set these in your shell to override them
+      # (PUBLIC_POSTHOG_KEY= with an empty value turns analytics off in dev).
+      PUBLIC_POSTHOG_KEY:
+      PUBLIC_POSTHOG_HOST:
+      # the dev server shows the cookie bar but loads PostHog only with PUBLIC_POSTHOG_DEV=1
+      PUBLIC_POSTHOG_DEV:
 
 volumes:
   node_modules:

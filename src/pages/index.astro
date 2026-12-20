@@ -1,11 +1,13 @@
 ---
+// Czech home page at "/". The production servers pick the language for "/"
+// (src/worker.ts on Cloudflare, docker/Caddyfile in the Docker image).
 import Base from "../layouts/Base.astro";
 import CvPage from "../components/CvPage.astro";
 import { t } from "../i18n";
 
-const s = t("en");
+const s = t("cs");
 ---
 
-<Base locale="en" title={s.meta.title} description={s.meta.description}>
-  <CvPage locale="en" />
+<Base locale="cs" title={s.meta.title} description={s.meta.description}>
+  <CvPage locale="cs" />
 </Base>

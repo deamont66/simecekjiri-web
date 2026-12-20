@@ -1,0 +1,4 @@
+# Redirects on Cloudflare (Workers static assets). Mirrors docker/Caddyfile.
+# Czech used to live at /cs/; it is at / now.
+/cs  /  301
+/cs/ /  301

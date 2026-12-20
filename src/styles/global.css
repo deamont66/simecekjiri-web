@@ -27,6 +27,8 @@
   }
   body {
     margin: 0;
+    /* room for the cookie bar (src/scripts/consent.ts), so it never covers the end of the page */
+    padding-bottom: var(--consent-space, 0px);
     /* keep "C++" and "--" as separate characters, like a real terminal */
     font-variant-ligatures: none;
     background-color: var(--color-ground);
@@ -97,5 +99,168 @@
   }
   to {
     clip-path: inset(0);
+  }
+}
+
+/*
+ * Language suggestion panel (src/scripts/locale-suggest.ts). Fixed overlay, so
+ * it never moves the page (no layout shift):
+ *   >= 40rem  compact card in the bottom-right corner
+ *   <  40rem  slim strip across the bottom edge
+ * Cookie bar: its script sets --consent-space on <html> (px from the viewport
+ * bottom to the top edge of the visible bar, 0px when hidden). The panel is
+ * lifted by that much with `translate`, so it sits right above the bar and
+ * slides down when the bar goes away. Layer: above the page, below the bar
+ * (give the bar z-index > 40).
+ */
+@layer components {
+  .locale-suggest {
+    --locale-suggest-bottom: 0.75rem;
+    --locale-suggest-gap: 0.5rem;
+    --locale-suggest-inset: 0.75rem;
+    --locale-suggest-lift: max(
+      0px,
+      calc(
+        var(--consent-space, 0px) + var(--locale-suggest-gap) - var(--locale-suggest-bottom) -
+          env(safe-area-inset-bottom, 0px)
+      )
+    );
+
+    position: fixed;
+    z-index: 40;
+    right: max(var(--locale-suggest-inset), env(safe-area-inset-right, 0px));
+    bottom: calc(var(--locale-suggest-bottom) + env(safe-area-inset-bottom, 0px));
+    width: min(25rem, calc(100% - 2 * var(--locale-suggest-inset)));
+    padding: 0.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background-color: var(--color-bar);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+    translate: 0 calc(-1 * var(--locale-suggest-lift));
+  }
+
+  /* Phones: full-width strip on the bottom edge (on top of the cookie bar when there is one) */
+  @media (width < 40rem) {
+    .locale-suggest {
+      /* the strip carries the safe area in its padding; lifted by the whole bar height */
+      --locale-suggest-lift: var(--consent-space, 0px);
+      right: 0;
+      bottom: 0;
+      left: 0;
+      width: auto;
+      padding: 0.625rem max(0.75rem, env(safe-area-inset-right, 0px))
+        calc(0.625rem + env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
+      border-width: 1px 0 0;
+      border-radius: 0;
+      box-shadow: 0 -6px 18px rgb(0 0 0 / 0.35);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .locale-suggest {
+      transition:
+        opacity 220ms ease-out,
+        transform 220ms ease-out,
+        translate 280ms ease-out;
+    }
+    .locale-suggest[data-state="out"] {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .locale-suggest[data-state="out"] {
+      opacity: 0;
+    }
+  }
+
+  @media print {
+    .locale-suggest {
+      display: none;
+    }
+  }
+}
+
+/*
+ * Cookie bar (src/scripts/consent.ts, markup in src/components/Consent.astro).
+ * Fixed at the bottom edge, full width, non-blocking. Above the language
+ * suggestion panel (z-index 40), which consent.ts lifts via --consent-space.
+ * Phones: at most 30% of the screen; the text scrolls inside if it ever needs to.
+ */
+@layer components {
+  .consent-bar {
+    position: fixed;
+    z-index: 50;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: block;
+    max-height: 30dvh;
+    padding: 0.75rem max(1rem, env(safe-area-inset-right, 0px)) calc(0.75rem + env(safe-area-inset-bottom, 0px))
+      max(1rem, env(safe-area-inset-left, 0px));
+    overflow: hidden;
+    border-top: 1px solid var(--color-line);
+    background-color: var(--color-bar);
+    box-shadow: 0 -6px 18px rgb(0 0 0 / 0.35);
+  }
+  .consent-bar[hidden] {
+    display: none;
+  }
+  .consent-bar > div {
+    max-height: calc(30dvh - 1.5rem - env(safe-area-inset-bottom, 0px));
+  }
+  .consent-bar__text {
+    min-height: 0;
+    overflow-y: auto;
+  }
+  @media (width >= 40rem) {
+    .consent-bar {
+      max-height: none;
+      padding-block: 0.875rem calc(0.875rem + env(safe-area-inset-bottom, 0px));
+    }
+    .consent-bar > div {
+      max-height: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .consent-bar {
+      transition:
+        opacity 220ms ease-out,
+        transform 220ms ease-out;
+    }
+    .consent-bar[data-state="out"] {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  .consent-dialog {
+    /* centred (Tailwind's reset removes the browser's margin: auto) */
+    margin: auto;
+    width: min(34rem, calc(100% - 1.5rem));
+    max-height: calc(100dvh - 1.5rem);
+    padding: 1.25rem;
+    overflow-y: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background-color: var(--color-window);
+    color: var(--color-body);
+    box-shadow: 0 16px 48px rgb(0 0 0 / 0.55);
+  }
+  .consent-dialog::backdrop {
+    background-color: rgb(0 0 0 / 0.65);
+  }
+  @media (width >= 40rem) {
+    .consent-dialog {
+      padding: 1.5rem;
+    }
+  }
+
+  @media print {
+    .consent-bar,
+    [data-consent-footer] {
+      display: none;
+    }
   }
 }
