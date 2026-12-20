@@ -86,7 +86,7 @@ tasks:
     desc: Build and serve dist/ with Cloudflare's local runtime at http://localhost:8787
     cmds:
       - task: build
-      - docker run --rm -it -p 127.0.0.1:8787:8787 -v "$PWD":/app -w /app node:24-bookworm npx -y wrangler@4 dev --ip 0.0.0.0 --port 8787
+      - docker run --rm -it -p 127.0.0.1:8787:8787 -v "$PWD":/app -w /app node:26-bookworm npx -y wrangler@4 dev --ip 0.0.0.0 --port 8787
 
   og:
     desc: Regenerate the social preview image public/og.png from scripts/og/og.html
