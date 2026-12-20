@@ -12,7 +12,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "images": "node scripts/prepare-images.mjs",
-    "precompress": "node scripts/precompress.mjs"
+    "precompress": "node scripts/precompress.mjs",
+    "test": "node scripts/verify-dist.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.8",

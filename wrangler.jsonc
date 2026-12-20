@@ -1,0 +1,15 @@
+// Cloudflare Workers static-assets deployment (no Worker code, assets only).
+// Cloudflare builds with `npm run build` and deploys with `npx wrangler deploy`.
+// Security and cache headers: public/_headers.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "simecekjiri-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // serve dist/404.html with status 404 for missing paths
+    "not_found_handling": "404-page",
+    // /cs -> /cs/ redirect, like the Docker image
+    "html_handling": "auto-trailing-slash"
+  }
+}

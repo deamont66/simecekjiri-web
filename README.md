@@ -2,7 +2,23 @@
 
 Personal CV website of Jiří Šimeček: a single static page in English (`/`) and Czech (`/cs/`), styled as a terminal window.
 
-Stack: [Astro](https://astro.build) 7 (static output) · Tailwind CSS 4 (via `@tailwindcss/vite`) · self-hosted JetBrains Mono (Fontsource) · no client-side JavaScript. Production image: Caddy 2 (Alpine), non-root.
+Stack: [Astro](https://astro.build) 7 (static output) · Tailwind CSS 4 (via `@tailwindcss/vite`) · self-hosted JetBrains Mono (Fontsource) · one small script for the scroll animations (`src/scripts/reveal.ts`). Production image: Caddy 2 (Alpine), non-root.
+
+## Common tasks
+
+With [Task](https://taskfile.dev) (`brew install go-task`) and Docker, no Node needed on the host. `task` lists everything:
+
+| Command | What it does |
+| --- | --- |
+| `task dev` / `task stop` / `task logs` | dev server with hot reload at http://localhost:4321 |
+| `task check` | type-check |
+| `task build` | type-check and build into `dist/` |
+| `task test` | build, then check the built pages (`scripts/verify-dist.mjs`): SEO tags, no inline code the CSP would block, no broken local links, no phone number in the CV |
+| `task ci` | what GitHub Actions runs: `test` plus a smoke test of the production image |
+| `task prod` | build and run the production image at http://localhost:8080 |
+| `task cf:preview` | serve `dist/` with Cloudflare's local runtime at http://localhost:8787 |
+| `task reinstall` | after changing `package.json` |
+| `task og` / `task images -- /path/photo.jpg` | regenerate the social image / portrait and favicons |
 
 ## Run locally
 
@@ -27,7 +43,17 @@ npm run preview              # serve dist/ locally
 npm run check                # type-check .astro/.ts files
 ```
 
-## Production image
+## Deployment (Cloudflare)
+
+The site is served by Cloudflare Workers static assets (free plan). Cloudflare is connected to the GitHub repository and on every push to `main` runs `npm run build` and `npx wrangler deploy`. Configuration:
+
+- `wrangler.jsonc`: Worker name, `dist/` as the assets folder, `404.html` for missing paths, `/cs` → `/cs/` redirects;
+- `public/_headers`: security and cache headers (same as `docker/Caddyfile`);
+- `.node-version`: Node version used by the Cloudflare build.
+
+GitHub Actions (`.github/workflows/ci.yml`) only tests: type-check, build, `npm test`, a dry-run of the Cloudflare deploy and a smoke test of the Docker image.
+
+## Production image (alternative to Cloudflare)
 
 ```sh
 docker build -t simecekjiri-web .
