@@ -45,7 +45,7 @@ npm run check                # type-check .astro/.ts files
 
 ## Deployment (Cloudflare)
 
-The site is served by Cloudflare Workers static assets (free plan). Cloudflare is connected to the GitHub repository and on every push to `main` runs `npm run build` and `npx wrangler deploy`. Configuration:
+The site is served by Cloudflare Workers static assets (free plan). Cloudflare is connected to the GitHub repository and on every push to `main` runs `npm run build` and `npx wrangler deploy`; other branches get preview URLs. The site is served at https://simecekjiri.cz (`routes` in `wrangler.jsonc`); `www.simecekjiri.cz` is redirected to it by a Redirect Rule in the Cloudflare dashboard (Rules → Redirect Rules). Configuration:
 
 - `wrangler.jsonc`: Worker name, `dist/` as the assets folder, `404.html` for missing paths, `/cs` → `/cs/` redirects;
 - `public/_headers`: security and cache headers (same as `docker/Caddyfile`);
