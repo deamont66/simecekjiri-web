@@ -177,7 +177,7 @@ test.describe("switching to Czech with cookies blocked", () => {
       await page.goto("/en/");
       const link = suggestPanel(page).getByRole("link");
       await expect(link).toHaveAttribute("href", "/?lang=cs");
-      await page.evaluate(() => document.getElementById("experience")!.scrollIntoView());
+      await page.evaluate(() => document.getElementById("experience")!.scrollIntoView({ behavior: "instant" }));
       await link.click();
       await expect(page.locator("html")).toHaveAttribute("lang", "cs");
       await expect(page).toHaveURL(/\/#experience$/);

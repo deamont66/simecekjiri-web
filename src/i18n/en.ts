@@ -82,7 +82,7 @@ export const en = {
         {
           dates: "2023-05 → 2024-12",
           title: "Engineering Manager",
-          text: "Retail IT for STS in Poland. Team of about 10, zero attrition, network grown to 2,000 terminals across 200 shops.",
+          text: "Retail IT for STS in Poland. Team of about 10, zero attrition, network grown to 2,000 terminals in over 200 shops.",
         },
         {
           dates: "2022-03 → 2023-05",
@@ -100,7 +100,7 @@ export const en = {
       dates: "2017-02 → 2019-01",
       title: "Software Engineer",
       company: "Appmine",
-      text: "About 8 client projects: Invester.cz, Poetizer.com, SeisLok, StatRoute.",
+      text: "Part-time during my studies. About 8 client projects: Invester.cz, Poetizer.com, SeisLok, StatRoute.",
     },
     {
       dates: "2015-05 → 2017-02",

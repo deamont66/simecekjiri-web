@@ -51,7 +51,7 @@ export const cs: Strings = {
   },
 
   stats: [
-    { value: "2 000", label: "samoobslužných terminálů, od nuly ve 200 pobočkách" },
+    { value: "2 000", label: "samoobslužných terminálů, od nuly ve více než 200 pobočkách" },
     { value: "20+", label: "vývojářů, kterým jsem udával technický směr" },
     { value: "10x", label: "méně paměti po přepisu do Node.js a Go" },
     { value: "100 %", label: "týmu se mnou zůstalo po celou dobu, co jsem ho vedl" },
@@ -77,7 +77,7 @@ export const cs: Strings = {
         {
           dates: "2023-05 → 2024-12",
           title: "Engineering Manager",
-          text: "Vedl jsem retail IT pro polskou STS: zhruba desetičlenný tým s nulovou fluktuací. Síť jsme rozšířili na 2 000 terminálů ve 200 pobočkách po celém Polsku.",
+          text: "Vedl jsem retail IT pro polskou STS: zhruba desetičlenný tým s nulovou fluktuací. Síť jsme rozšířili na 2 000 terminálů ve více než 200 pobočkách po celém Polsku.",
         },
         {
           dates: "2022-03 → 2023-05",
@@ -95,7 +95,7 @@ export const cs: Strings = {
       dates: "2017-02 → 2019-01",
       title: "Software Engineer",
       company: "Appmine",
-      text: "Kolem 8 projektů pro klienty, mimo jiné Invester.cz, Poetizer.com, SeisLok a StatRoute.",
+      text: "Při studiu na částečný úvazek. Kolem 8 projektů pro klienty, mimo jiné Invester.cz, Poetizer.com, SeisLok a StatRoute.",
     },
     {
       dates: "2015-05 → 2017-02",
