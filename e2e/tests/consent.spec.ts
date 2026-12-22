@@ -233,15 +233,16 @@ test.describe("custom events", () => {
     await page.locator('a[data-track="cv_downloaded"]').click();
     await page.locator('a[data-track-method="email"]').click();
     await page.locator('a[data-track-method="linkedin"]').click();
+    await page.locator('a[data-track-method="github"]').click();
     await expect
       .poll(() => events(posthog).filter((e) => ["cv_downloaded", "contact_clicked"].includes(e.event)).length, {
         timeout: 10_000,
       })
-      .toBe(3);
+      .toBe(4);
     const methods = events(posthog)
       .filter((e) => e.event === "contact_clicked")
       .map((e) => e.properties.method);
-    expect(methods.sort()).toEqual(["email", "linkedin"]);
+    expect(methods.sort()).toEqual(["email", "github", "linkedin"]);
     for (const e of events(posthog)) expect(e.properties.locale).toBe("cs");
   });
 

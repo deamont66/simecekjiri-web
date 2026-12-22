@@ -40,9 +40,9 @@ const navLink = "inline-flex min-h-11 items-center py-3 text-body no-underline h
       <div class="flex shrink-0 items-center gap-x-4 sm:gap-x-6">
         <nav aria-label={s.a11y.mainNav}>
           <ul class="m-0 flex list-none items-center gap-x-6 p-0">
+            <li class={sectionItem}><a href="#contact" class={navLink}>{s.nav.contact}</a></li>
             <li class={sectionItem}><a href="#experience" class={navLink}>{s.nav.experience}</a></li>
             <li class={sectionItem}><a href="#skills" class={navLink}>{s.nav.skills}</a></li>
-            <li class={sectionItem}><a href="#contact" class={navLink}>{s.nav.contact}</a></li>
             <li>
               <a
                 href={PROFILE.cvPath}
@@ -128,13 +128,21 @@ const navLink = "inline-flex min-h-11 items-center py-3 text-body no-underline h
               </h1>
               <p class="mt-2 mb-0 text-sm leading-snug text-ok sm:mt-3.5 sm:text-[17px]">
                 {
-                  /* break only between the roles, never inside "full-stack" */
-                  s.hero.tagline.split(" · ").map((role, i, roles) => (
-                    <>
-                      {i > 0 && " "}
-                      <span class="whitespace-nowrap">{i < roles.length - 1 ? `${role} ·` : role}</span>
-                    </>
-                  ))
+                  /* break only between the roles and the alternatives, never inside "full-stack" */
+                  s.hero.tagline
+                    .split(" · ")
+                    .flatMap((role, i, roles) => {
+                      const parts = role.split(" / ");
+                      return parts.map((part, j) =>
+                        j < parts.length - 1 ? `${part} /` : i < roles.length - 1 ? `${part} ·` : part,
+                      );
+                    })
+                    .map((part, i) => (
+                      <>
+                        {i > 0 && " "}
+                        <span class="whitespace-nowrap">{part}</span>
+                      </>
+                    ))
                 }
               </p>
             </div>
@@ -145,6 +153,45 @@ const navLink = "inline-flex min-h-11 items-center py-3 text-body no-underline h
             </p>
           </div>
         </div>
+      </section>
+
+      {/* Contact comes right after the introduction, so it is on the first screen */}
+      <section id="contact" aria-labelledby="contact-h" class="scroll-mt-4">
+        <Cmd id="contact-h" command="contact --open" label={s.a11y.sectionContact} />
+        <div data-reveal class="flex flex-wrap gap-2 sm:gap-3">
+          <a
+            href={`mailto:${PROFILE.email}`}
+            data-track="contact_clicked"
+            data-track-method="email"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-3 text-sm sm:px-[22px] sm:py-[15px] sm:text-[15px] font-bold text-ground no-underline hover:bg-accent-hover hover:text-ground"
+          >
+            {PROFILE.email}
+          </a>
+          <a
+            href={PROFILE.linkedin}
+            title={PROFILE.linkedinLabel}
+            rel="me noopener"
+            data-track="contact_clicked"
+            data-track-method="linkedin"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-accent px-3 py-3 no-underline sm:min-w-[54px]"
+          >
+            {/* icon only; the label stays for screen readers and as the tooltip */}
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-current"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.8v1.3c.4-.8 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.5V19z" /></svg>
+            <span class="sr-only">{PROFILE.linkedinLabel}</span>
+          </a>
+          <a
+            href={PROFILE.github}
+            title={PROFILE.githubLabel}
+            rel="me noopener"
+            data-track="contact_clicked"
+            data-track-method="github"
+            class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-accent px-3 py-3 no-underline sm:min-w-[54px]"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-current"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" /></svg>
+            <span class="sr-only">{PROFILE.githubLabel}</span>
+          </a>
+        </div>
+        <p data-reveal class="mt-5 mb-0 text-sm text-muted">{s.contact.footnote}</p>
       </section>
 
       <section id="stats" aria-labelledby="stats-h" class="scroll-mt-4">
@@ -171,16 +218,50 @@ const navLink = "inline-flex min-h-11 items-center py-3 text-body no-underline h
           {
             s.career.map((job) => (
               <li
-                data-reveal
+                data-reveal={job.roles ? undefined : ""}
                 class="flex flex-col gap-y-0.5 border-b border-dashed border-line py-3 text-[15px] leading-[1.6] sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-1 sm:py-3.5"
               >
-                <div class="text-[13px] text-muted sm:flex-[0_0_170px] sm:text-[15px]">{job.dates}</div>
-                <div class="min-w-0 sm:flex-[1_1_420px]">
-                  <strong class="font-bold text-bright">{job.title}</strong>{" "}
-                  <span class="text-accent">@ {job.company}</span>
-                  <br />
-                  {job.text}
-                </div>
+                <div data-reveal={job.roles ? "" : undefined} class="text-[13px] text-muted sm:flex-[0_0_170px] sm:text-[15px]">{job.dates}</div>
+                {job.roles ? (
+                  <div class="min-w-0 sm:flex-[1_1_420px]">
+                    <div data-reveal>
+                      <strong class="font-bold text-accent">{job.company}</strong>{" "}
+                      <span class="text-muted">· {job.span}</span>
+                      {/* the path through the roles, oldest first; each title stays on one line */}
+                      <p class="m-0 text-[13px] leading-[1.6] text-ok sm:text-sm">
+                        {job.roles
+                          .map((role) => role.title)
+                          .reverse()
+                          .map((title, i) => (
+                            <>
+                              {i > 0 && " "}
+                              <span class="whitespace-nowrap">
+                                {i > 0 && <span aria-hidden="true">→ </span>}
+                                {title}
+                              </span>
+                            </>
+                          ))}
+                      </p>
+                    </div>
+                    <ol class="m-0 mt-3 flex list-none flex-col gap-y-3 border-l border-line p-0 pl-4 sm:pl-5">
+                      {job.roles.map((role) => (
+                        <li data-reveal>
+                          <strong class="font-bold text-bright">{role.title}</strong>{" "}
+                          <span class="text-[13px] whitespace-nowrap text-muted">{role.dates}</span>
+                          <br />
+                          {role.text}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                ) : (
+                  <div class="min-w-0 sm:flex-[1_1_420px]">
+                    <strong class="font-bold text-bright">{job.title}</strong>{" "}
+                    <span class="text-accent">@ {job.company}</span>
+                    <br />
+                    {job.text}
+                  </div>
+                )}
               </li>
             ))
           }
@@ -203,28 +284,21 @@ const navLink = "inline-flex min-h-11 items-center py-3 text-body no-underline h
         </dl>
       </section>
 
-      <section id="contact" aria-labelledby="contact-h" class="scroll-mt-4">
-        <Cmd id="contact-h" command="contact --open" label={s.a11y.sectionContact} />
-        <div data-reveal class="flex flex-wrap gap-3">
-          <a
-            href={`mailto:${PROFILE.email}`}
-            data-track="contact_clicked"
-            data-track-method="email"
-            class="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-accent px-[22px] py-[15px] text-[15px] font-bold text-ground no-underline hover:bg-accent-hover hover:text-ground sm:w-auto"
-          >
-            {PROFILE.email}
-          </a>
-          <a
-            href={PROFILE.linkedin}
-            rel="me noopener"
-            data-track="contact_clicked"
-            data-track-method="linkedin"
-            class="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-accent px-[22px] py-3.5 text-[15px] no-underline sm:w-auto"
-          >
-            {PROFILE.linkedinLabel}
-          </a>
-        </div>
-        <p data-reveal class="mt-5 mb-0 text-sm text-muted">{s.contact.footnote}</p>
+      <section id="education" aria-labelledby="education-h" class="scroll-mt-4">
+        <Cmd id="education-h" command="cat education.txt" label={s.a11y.sectionEducation} />
+        <ul class="m-0 list-none p-0 text-[15px] leading-[1.6]">
+          {
+            s.education.map((item) => (
+              <li data-reveal class="flex flex-col gap-y-0.5 sm:flex-row sm:flex-wrap sm:gap-x-7">
+                <div class="text-[13px] text-muted sm:flex-[0_0_170px] sm:text-[15px]">{item.dates}</div>
+                <div class="min-w-0 sm:flex-[1_1_420px]">
+                  <strong class="font-bold text-bright">{item.title}</strong>{" "}
+                  <span class="text-accent">@ {item.school}</span>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
       </section>
     </main>
     {

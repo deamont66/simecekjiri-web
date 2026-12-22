@@ -31,6 +31,8 @@ export const PROFILE = {
   email: "me@simecekjiri.cz",
   linkedin: "https://www.linkedin.com/in/simecekjiri95/",
   linkedinLabel: "linkedin/simecekjiri95",
+  github: "https://github.com/deamont66",
+  githubLabel: "github/deamont66",
   // File in public/. Replace the PDF there, keeping this name, to update the CV.
   cvPath: "/jiri-simecek-cv.pdf",
   locality: "Mladá Boleslav",

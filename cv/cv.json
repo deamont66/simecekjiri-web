@@ -1,0 +1,130 @@
+{
+  "lang": "en",
+  "name": "Jiří Šimeček",
+  "title": "Staff / Product Engineer · Full-Stack Developer",
+  "chips": [
+    {"icon": "linkedin", "text": "linkedin.com/in/simecekjiri95", "href": "https://www.linkedin.com/in/simecekjiri95/"},
+    {"icon": "github", "text": "github.com/deamont66", "href": "https://github.com/deamont66"}
+  ],
+  "contact": [
+    {"text": "me@simecekjiri.cz", "href": "mailto:me@simecekjiri.cz"},
+    {"text": "Mladá Boleslav, Czechia"},
+    {"text": "Remote or hybrid"}
+  ],
+  "profile": [
+    "Staff / product engineer and full-stack developer with 11+ years of professional experience. I build products hands-on, from the first idea to support after release, and I care most about products people actually use.",
+    "After 3+ years leading teams of about 10 and setting technical direction for 20+ engineers across three offices, I went back to more hands-on work in 2025, at a small start-up that is challenging the dominant school software in Czechia. I lead best once I know the product and the team, so I start hands-on."
+  ],
+  "pillars_title": "Highlights",
+  "pillars": [
+    {"value": "2,000", "title": "self-service terminals", "text": "Network built from zero, in over 200 branches in Poland."},
+    {"value": "20+", "title": "engineers", "text": "Technical direction for 3–4 teams across three offices."},
+    {"value": "10x", "title": "less memory", "text": "After the rewrite from PHP and C++ to Node.js and Go."},
+    {"value": "100%", "title": "team retention", "text": "Kept every member of a team of about 10 as engineering manager."}
+  ],
+  "jobs": [
+    {
+      "role": "Product Engineer",
+      "company": "Stapic",
+      "dates": "Nov 2025 – Present",
+      "current": true,
+      "summary": "School platform used by teachers and parents, built by a team of 10.",
+      "stack": "TypeScript · NestJS · React Native (Expo) · Tailwind · PostgreSQL · AWS · Kubernetes",
+      "bullets": [
+        "Took the product to <b>full production at 3 private primary schools</b> in Prague, used by 712 parents and 53 teachers",
+        "Build <b>features end to end</b>, from discovery and design to support after release",
+        "Shape the <b>technical vision and architecture</b> together with product leadership",
+        "Make <b>product decisions</b> based on direct feedback from teachers and parents",
+        "Run and improve our <b>AI framework</b>, built as a team: a product knowledge base with AI support from discovery to final acceptance in production",
+        "Keeps context across features, keeps the product consistent and is our reference when validating finished work; <b>no incidents or major bugs</b> in production since we adopted it in early 2026"
+      ]
+    },
+    {
+      "company": "Betsys (Entain CEE)",
+      "dates": "Oct 2018 – Oct 2025",
+      "span": "7 years",
+      "summary": "Sports betting technology behind STS in Poland, SuperSport in Croatia and Maxitip in Czechia. Four roles in seven years, from software engineer to staff engineer.",
+      "roles": [
+        {
+          "role": "Staff Engineer",
+          "dates": "Dec 2024 – Oct 2025",
+          "summary": "Technical direction for sports betting retail: 3–4 teams, 20+ engineers in Prague, Zagreb and Split.",
+          "bullets": [
+            "<b>Unified the betting platform</b> for Poland and Croatia, replacing two separate systems with one",
+            "Started merging both markets' terminals into <b>one shared terminal platform</b> (Poland's small low-cost terminals, Croatia's larger machines); by Oct 2025, Poland's hardware was already running in Croatia",
+            "Kicked off <b>shared back-office tools</b> across markets",
+            "Aligned <b>architecture and standards</b> across three offices"
+          ]
+        },
+        {
+          "role": "Engineering Manager",
+          "dates": "May 2023 – Dec 2024",
+          "summary": "Owned retail IT for STS in Poland: hardware, software and level 2 support for over 200 branches.",
+          "bullets": [
+            "Led a <b>cross-platform team of about 10</b> (developers, QA, business analyst); owned the technical architecture and challenged product and business during discovery",
+            "<b>Hiring manager</b> for my team and, for a time, for QA roles across the company; ran regular 1:1s and individual development plans, and managed salary budgets",
+            "Grew the network to <b>2,000 self-service terminals in over 200 branches</b>; about 80% of retail bets were placed or prepared on them",
+            "Raised <b>branch satisfaction from 3–4 to about 8 out of 10</b> in independent third-party surveys, by running the system without incidents, improving support and bringing shop managers into the development cycle (demos, feedback rounds, open product communication)",
+            "<b>Kept every team member</b> for the whole period, and several grew into new responsibilities"
+          ]
+        },
+        {
+          "role": "Retail Team Lead",
+          "dates": "Mar 2022 – May 2023",
+          "summary": "Merged two platform teams into one product-based Retail team of 9 developers and QA.",
+          "bullets": [
+            "Started the <b>self-service terminal project from zero</b> and led its first rollout to over 200 branches",
+            "<b>Rebuilt trust with business and product</b> through joint planning and feedback after each release"
+          ]
+        },
+        {
+          "role": "Software Engineer",
+          "dates": "Oct 2018 – Mar 2022",
+          "summary": "Core engineer on STS.pl and Maxitip.cz, two high-traffic betting sites, and their back-office tools.",
+          "stack": "Node.js · Go · React · TypeScript · PHP",
+          "bullets": [
+            "Helped rewrite most of the stack from PHP and C++ to Node.js and Go, which <b>cut memory use by about 10x</b>",
+            "Kept the new systems stable at peaks of <b>millions of bets within minutes</b> and 10k+ concurrent users",
+            "Led the <b>front-end move to React</b> and drove TypeScript adoption across the company"
+          ]
+        }
+      ]
+    },
+    {
+      "role": "Software Engineer (part-time)",
+      "company": "Appmine",
+      "dates": "Feb 2017 – Jan 2019",
+      "summary": "Alongside my studies; a few projects ran into my first months at Betsys. About 8 client projects, from requirements to production, including DevOps and maintenance.",
+      "bullets": [
+        "<b>Invester.cz</b>: crowdfunding investment platform",
+        "<b>Poetizer.com</b>: social network for poets and writers",
+        "<b>SeisLok</b>: mobile app tracking seismic activity in real time",
+        "<b>StatRoute</b>: statistics portal for NFL fantasy football"
+      ]
+    },
+    {
+      "role": "Web Developer",
+      "company": "WebActive",
+      "dates": "May 2015 – Feb 2017",
+      "summary": "Custom websites and features in Java/JSP on the WebJet CMS, front-end and back-end."
+    }
+  ],
+  "skills_title": "Skills",
+  "skills": [
+    {"title": "Every day", "text": "TypeScript, Node.js, React, React Native (Expo), NestJS, Tailwind"},
+    {"title": "AI tools", "text": "Claude Code, AI workflows for development, review and QA"},
+    {"title": "Know well", "text": "Go (Golang), Python, PHP"},
+    {"title": "Databases", "text": "PostgreSQL, MySQL, MongoDB, Redis, Elasticsearch"},
+    {"title": "Event-driven systems", "text": "RabbitMQ, NATS, Kafka"},
+    {"title": "Cloud &amp; DevOps", "text": "AWS, Kubernetes, Docker, Linux, Terraform, Ansible, GitLab CI, GitHub Actions"},
+    {"title": "Monitoring &amp; analytics", "text": "Grafana, Prometheus, ELK Stack (Kibana), Sentry, PostHog, Google Analytics"},
+    {"title": "Testing", "text": "Cypress, Playwright"},
+    {"title": "Leadership", "text": "Hiring, mentoring, 1:1s and development plans, salary budgets, technical architecture"},
+    {"title": "Basics", "text": "Rust, C/C++"}
+  ],
+  "education": [
+    {"title": "Bachelor's degree", "text": "Web and Software Engineering, FIT, Czech Technical University in Prague", "dates": "2015 – 2018"}
+  ],
+  "languages": "Czech and Slovak (native), English (C1)",
+  "interests": "Car racing · Gaming · Animals and nature"
+}
