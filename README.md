@@ -147,7 +147,7 @@ TLS is expected to be handled by whatever runs in front of the container.
 
 ### Replace the CV PDF
 
-Copy the new PDF over `public/jiri-simecek-cv.pdf` (keep the file name), then rebuild. To use a different name, also change `cvPath` in `src/i18n/index.ts`.
+The PDF is built from `cv/cv.json` (text), `cv/portrait-cutout.png` and `cv/build_cv.py` (design). Edit the JSON and run `task cv`: it writes `public/jiri-simecek-cv.pdf` and prints the page count (keep it at 2). It runs on the host, not in Docker, because it needs Chrome and the macOS "Avenir Next" font. To use a different file name, also change `cvPath` in `src/i18n/index.ts`.
 
 ### Replace the photo
 

@@ -128,6 +128,11 @@ tasks:
         docker run --rm -v "$PWD":/app -v /app/node_modules -w /app {{.PLAYWRIGHT_IMAGE}}
         sh -c "npm i --no-save --no-package-lock --no-audit --no-fund playwright@1.66.0 && node scripts/generate-og.mjs"
 
+  cv:
+    desc: Rebuild public/jiri-simecek-cv.pdf from cv/cv.json (runs on the host; needs Chrome and macOS fonts)
+    cmds:
+      - python3 cv/build_cv.py {{.CLI_ARGS}}
+
   e2e:
     desc: "Browser tests (e2e/) against the production image: task e2e [-- playwright args, e.g. --grep suggestion]"
     cmds:

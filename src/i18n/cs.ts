@@ -10,15 +10,15 @@ export const cs: Strings = {
   ogLocale: "cs_CZ",
 
   meta: {
-    title: "Jiří Šimeček · Product Engineer a full-stack vývojář",
+    title: "Jiří Šimeček · Staff / Product Engineer a full-stack vývojář",
     description:
-      "Product engineer a full-stack vývojář s více než 11 lety praxe. Nejčastěji TypeScript, React, React Native, NestJS a Go. Mladá Boleslav, remote nebo hybrid.",
-    ogImageAlt: "Jiří Šimeček, product engineer a full-stack vývojář",
+      "Staff / product engineer a full-stack vývojář s více než 11 lety praxe. Nejčastěji TypeScript, React, React Native, NestJS a Go. Mladá Boleslav, remote nebo hybrid.",
+    ogImageAlt: "Jiří Šimeček, staff / product engineer a full-stack vývojář",
   },
 
   person: {
     jobTitle: "Product Engineer",
-    description: "Product engineer a full-stack vývojář s více než 11 lety praxe.",
+    description: "Staff / product engineer a full-stack vývojář s více než 11 lety praxe.",
   },
 
   a11y: {
@@ -29,7 +29,8 @@ export const cs: Strings = {
     sectionAbout: "O mně",
     sectionStats: "Kariéra v číslech",
     sectionExperience: "Zkušenosti",
-    sectionSkills: "Dovednosti a vzdělání",
+    sectionSkills: "Dovednosti",
+    sectionEducation: "Vzdělání",
     sectionContact: "Kontakt",
     cvLinkTitle: "Stáhnout životopis (PDF, anglicky)",
   },
@@ -44,16 +45,16 @@ export const cs: Strings = {
   },
 
   hero: {
-    tagline: "product engineer · full-stack developer",
+    tagline: "staff / product engineer · full-stack developer",
     intro:
-      "Přes 11 let vyvíjím digitální produkty a jsem u nich od prvního nápadu až po podporu po releasu. Více než 3 roky jsem vedl zhruba desetičlenné týmy a udával technický směr více než 20 vývojářům.",
+      "Přes 11 let vyvíjím digitální produkty, od prvního nápadu až po podporu po releasu. Po více než 3 letech ve vedení týmů jsem se vrátil blíž ke kódu, do start-upu, který nabízí alternativu k dominantnímu školnímu softwaru.",
   },
 
   stats: [
-    { value: "11+", label: "let praxe" },
-    { value: "20+", label: "dodaných projektů" },
-    { value: "10k+", label: "concurrent users" },
-    { value: "1M+", label: "events per minute at peak" },
+    { value: "2 000", label: "samoobslužných terminálů, od nuly ve 200 pobočkách" },
+    { value: "20+", label: "vývojářů, kterým jsem udával technický směr" },
+    { value: "10x", label: "méně paměti po přepisu do Node.js a Go" },
+    { value: "100 %", label: "týmu se mnou zůstalo po celou dobu, co jsem ho vedl" },
   ],
 
   career: [
@@ -64,28 +65,31 @@ export const cs: Strings = {
       text: "Školní platforma, kterou naplno používají 3 školy, 712 rodičů a 53 učitelů. Nové funkce dotahuji od návrhu až do produkce, k tomu řeším architekturu a AI framework pro vývoj, review a QA.",
     },
     {
-      dates: "2024-12 → 2025-10",
-      title: "Staff Engineer",
+      dates: "2018-10 → 2025-10",
       company: "Betsys (Entain CEE)",
-      text: "Udával jsem technický směr 3–4 týmům v Praze, Záhřebu a Splitu. Společně jsme sjednotili sázkovou platformu napříč trhy.",
-    },
-    {
-      dates: "2023-05 → 2024-12",
-      title: "Engineering Manager",
-      company: "Betsys",
-      text: "Vedl jsem retail IT pro polskou STS: zhruba desetičlenný tým s nulovou fluktuací. Síť jsme rozšířili na 2 000 terminálů ve 200 pobočkách po celém Polsku.",
-    },
-    {
-      dates: "2022-03 → 2023-05",
-      title: "Retail Team Lead",
-      company: "Betsys",
-      text: "Ze dvou týmů jsem vytvořil jeden devítičlenný produktový tým a od nuly rozjel projekt samoobslužných terminálů.",
-    },
-    {
-      dates: "2018-10 → 2022-03",
-      title: "Software Engineer",
-      company: "Betsys",
-      text: "Vývoj STS.pl a Maxitip.cz. Z PHP a C++ jsme přešli na Node.js a Go, přechod na React a TypeScript jsem vedl.",
+      span: "7 let",
+      roles: [
+        {
+          dates: "2024-12 → 2025-10",
+          title: "Staff Engineer",
+          text: "Udával jsem technický směr 3–4 týmům v Praze, Záhřebu a Splitu. Společně jsme sjednotili sázkovou platformu pro Polsko a Chorvatsko a nahradili jí dva oddělené systémy.",
+        },
+        {
+          dates: "2023-05 → 2024-12",
+          title: "Engineering Manager",
+          text: "Vedl jsem retail IT pro polskou STS: zhruba desetičlenný tým s nulovou fluktuací. Síť jsme rozšířili na 2 000 terminálů ve 200 pobočkách po celém Polsku.",
+        },
+        {
+          dates: "2022-03 → 2023-05",
+          title: "Retail Team Lead",
+          text: "Ze dvou týmů jsem vytvořil jeden devítičlenný produktový tým a od nuly rozjel projekt samoobslužných terminálů.",
+        },
+        {
+          dates: "2018-10 → 2022-03",
+          title: "Software Engineer",
+          text: "Vývoj STS.pl a Maxitip.cz. Z PHP a C++ jsme přešli na Node.js a Go, přechod na React a TypeScript jsem vedl.",
+        },
+      ],
     },
     {
       dates: "2017-02 → 2019-01",
@@ -102,12 +106,19 @@ export const cs: Strings = {
   ],
 
   skills: [
-    { dir: "denne/", items: "TypeScript · React · React Native (Expo) · NestJS · Tailwind" },
+    { dir: "denne/", items: "TypeScript · Node.js · React · React Native (Expo) · NestJS · Tailwind" },
     { dir: "ai-nastroje/", items: "Claude Code · AI workflow pro vývoj, review a QA" },
     { dir: "ovladam/", items: "Go · Python · PHP" },
-    { dir: "data-a-cloud/", items: "PostgreSQL · AWS · Kubernetes" },
+    { dir: "data-a-messaging/", items: "PostgreSQL · MySQL · MongoDB · Redis · Elasticsearch · Kafka · RabbitMQ · NATS" },
+    { dir: "cloud-a-devops/", items: "AWS · Kubernetes · Docker · Linux · Terraform · Ansible · GitLab CI · GitHub Actions" },
+    { dir: "monitoring/", items: "Grafana · Prometheus · ELK · Sentry · PostHog" },
+    { dir: "testovani/", items: "Cypress · Playwright" },
+    { dir: "vedeni/", items: "Nábor · mentoring · 1:1 a rozvojové plány · architektura" },
     { dir: "zaklady/", items: "Rust · C/C++" },
-    { dir: "vzdelani/", items: "Bc. Webové a softwarové inženýrství, FIT ČVUT v Praze" },
+  ],
+
+  education: [
+    { dates: "2015 → 2018", title: "Bc. Webové a softwarové inženýrství", school: "FIT ČVUT v Praze" },
   ],
 
   contact: {
@@ -128,7 +139,7 @@ export const cs: Strings = {
   consent: {
     barLabel: "Souhlas s cookies",
     barText:
-      "Návštěvnost měřím anonymně, bez cookies. Se souhlasem si PostHog (servery v EU) navíc zapamatuje váš prohlížeč a nahraje průběh návštěvy.",
+      "Návštěvnost měřím anonymně, bez cookies. Se souhlasem si web navíc zapamatuje váš prohlížeč a nahraje průběh návštěvy, což mi pomáhá ho dál vylepšovat.",
     reject: "Odmítnout",
     accept: "Přijmout",
     settings: "Nastavení",

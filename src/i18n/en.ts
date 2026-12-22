@@ -8,10 +8,10 @@ export const en = {
   ogLocale: "en_US",
 
   meta: {
-    title: "Jiří Šimeček · Product Engineer & Full-Stack Developer",
+    title: "Jiří Šimeček · Staff / Product Engineer & Full-Stack Developer",
     description:
-      "Product engineer and full-stack developer with 11+ years of experience. I work with TypeScript, React, React Native, NestJS and Go. Mladá Boleslav, Czechia; remote or hybrid.",
-    ogImageAlt: "Jiří Šimeček, product engineer and full-stack developer",
+      "Staff / product engineer and full-stack developer with 11+ years of experience. I work with TypeScript, React, React Native, NestJS and Go. Mladá Boleslav, Czechia; remote or hybrid.",
+    ogImageAlt: "Jiří Šimeček, staff / product engineer and full-stack developer",
   },
 
   // JSON-LD Person schema
@@ -29,7 +29,8 @@ export const en = {
     sectionAbout: "About",
     sectionStats: "Career in numbers",
     sectionExperience: "Experience",
-    sectionSkills: "Skills and education",
+    sectionSkills: "Skills",
+    sectionEducation: "Education",
     sectionContact: "Contact",
     cvLinkTitle: "Download CV (PDF, English)",
   },
@@ -45,16 +46,18 @@ export const en = {
   },
 
   hero: {
-    tagline: "product engineer · full-stack developer",
+    // " · " separates the roles, " / " the alternatives; lines break only there
+    tagline: "staff / product engineer · full-stack developer",
     intro:
-      "11+ years of building products hands-on, from the first idea to support after release. 3+ years leading teams of about 10 and setting technical direction for 20+ engineers.",
+      "11+ years of building products, from the first idea to support after release. After 3+ years in leadership, I went back to more hands-on work at a start-up challenging the dominant school software in Czechia.",
   },
 
+  // The same four as the "Highlights" boxes in the CV (cv/cv.json)
   stats: [
-    { value: "11+", label: "years of experience" },
-    { value: "20+", label: "delivered projects" },
-    { value: "10k+", label: "concurrent users handled" },
-    { value: "1M+", label: "events per minute at peak" },
+    { value: "2,000", label: "self-service terminals, built from zero" },
+    { value: "20+", label: "engineers given technical direction across three offices" },
+    { value: "10x", label: "less memory after the rewrite to Node.js and Go" },
+    { value: "100%", label: "team retention as engineering manager" },
   ],
 
   career: [
@@ -64,29 +67,34 @@ export const en = {
       company: "Stapic",
       text: "School platform in full production at 3 schools: 712 parents, 53 teachers. Features end to end, architecture, AI framework for development, review and QA.",
     },
+    // One company, several roles: shown as a group with the path through the roles
+    // (built from the titles, oldest first) above them.
     {
-      dates: "2024-12 → 2025-10",
-      title: "Staff Engineer",
+      dates: "2018-10 → 2025-10",
       company: "Betsys (Entain CEE)",
-      text: "Technical direction for 3–4 teams in Prague, Zagreb and Split. Unified the betting platform across markets.",
-    },
-    {
-      dates: "2023-05 → 2024-12",
-      title: "Engineering Manager",
-      company: "Betsys",
-      text: "Retail IT for STS in Poland. Team of about 10, zero attrition, network grown to 2,000 terminals across 200 shops.",
-    },
-    {
-      dates: "2022-03 → 2023-05",
-      title: "Retail Team Lead",
-      company: "Betsys",
-      text: "Merged two teams into one product team of 9. Started the self-service terminal project from zero.",
-    },
-    {
-      dates: "2018-10 → 2022-03",
-      title: "Software Engineer",
-      company: "Betsys",
-      text: "STS.pl and Maxitip.cz. Rewrite from PHP and C++ to Node.js and Go; led the move to React and TypeScript.",
+      span: "7 years",
+      roles: [
+        {
+          dates: "2024-12 → 2025-10",
+          title: "Staff Engineer",
+          text: "Technical direction for 3–4 teams in Prague, Zagreb and Split. Unified the betting platform for Poland and Croatia, replacing two separate systems.",
+        },
+        {
+          dates: "2023-05 → 2024-12",
+          title: "Engineering Manager",
+          text: "Retail IT for STS in Poland. Team of about 10, zero attrition, network grown to 2,000 terminals across 200 shops.",
+        },
+        {
+          dates: "2022-03 → 2023-05",
+          title: "Retail Team Lead",
+          text: "Merged two teams into one product team of 9. Started the self-service terminal project from zero.",
+        },
+        {
+          dates: "2018-10 → 2022-03",
+          title: "Software Engineer",
+          text: "STS.pl and Maxitip.cz. Rewrite from PHP and C++ to Node.js and Go; led the move to React and TypeScript.",
+        },
+      ],
     },
     {
       dates: "2017-02 → 2019-01",
@@ -103,12 +111,19 @@ export const en = {
   ],
 
   skills: [
-    { dir: "every-day/", items: "TypeScript · React · React Native (Expo) · NestJS · Tailwind" },
+    { dir: "every-day/", items: "TypeScript · Node.js · React · React Native (Expo) · NestJS · Tailwind" },
     { dir: "ai-tools/", items: "Claude Code · AI workflows for development, review and QA" },
     { dir: "know-well/", items: "Go · Python · PHP" },
-    { dir: "data-and-cloud/", items: "PostgreSQL · AWS · Kubernetes" },
+    { dir: "data-and-messaging/", items: "PostgreSQL · MySQL · MongoDB · Redis · Elasticsearch · Kafka · RabbitMQ · NATS" },
+    { dir: "cloud-and-devops/", items: "AWS · Kubernetes · Docker · Linux · Terraform · Ansible · GitLab CI · GitHub Actions" },
+    { dir: "monitoring/", items: "Grafana · Prometheus · ELK · Sentry · PostHog" },
+    { dir: "testing/", items: "Cypress · Playwright" },
+    { dir: "leadership/", items: "Hiring · mentoring · 1:1s and development plans · architecture" },
     { dir: "basics/", items: "Rust · C/C++" },
-    { dir: "education/", items: "BSc Web and Software Engineering, FIT CTU in Prague" },
+  ],
+
+  education: [
+    { dates: "2015 → 2018", title: "BSc Web and Software Engineering", school: "FIT, Czech Technical University in Prague" },
   ],
 
   contact: {
@@ -133,7 +148,7 @@ export const en = {
   consent: {
     barLabel: "Cookie consent",
     barText:
-      "I measure visits anonymously, without cookies. With your consent, PostHog (EU servers) also remembers your browser and records your visit.",
+      "I measure visits anonymously, without cookies. With your consent, the site also remembers your browser and records your visit, which helps me improve the website further.",
     reject: "Reject",
     accept: "Accept",
     settings: "Settings",
