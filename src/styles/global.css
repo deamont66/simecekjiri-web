@@ -76,12 +76,12 @@
 @media screen {
   [data-reveal][data-state="wait"] {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   [data-reveal][data-state="show"] {
     transition:
-      opacity 0.5s ease-out var(--reveal-delay, 0s),
-      transform 0.5s ease-out var(--reveal-delay, 0s);
+      opacity 0.3s ease-out var(--reveal-delay, 0s),
+      transform 0.3s ease-out var(--reveal-delay, 0s);
   }
 
   /* shell commands are typed out, one character per step */
@@ -90,7 +90,7 @@
   }
   [data-reveal="type"][data-state="show"] {
     transition: none;
-    animation: type-in calc(var(--chars) * 35ms) steps(var(--chars)) backwards;
+    animation: type-in calc(var(--chars) * 22ms) steps(var(--chars)) backwards;
   }
 }
 @keyframes type-in {

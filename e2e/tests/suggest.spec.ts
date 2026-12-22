@@ -45,7 +45,7 @@ test.describe("English browser in Czechia", () => {
   test("switch keeps the reading position", async ({ page }) => {
     await page.goto("/en/");
     await expect(suggestPanel(page)).toHaveAttribute("data-state", "in");
-    await page.evaluate(() => document.getElementById("experience")!.scrollIntoView({ block: "start" }));
+    await page.evaluate(() => document.getElementById("experience")!.scrollIntoView({ block: "start", behavior: "instant" }));
     await suggestPanel(page).getByRole("link").click();
     await expect(page).toHaveURL(/\/#experience$/);
     await expect(page.locator("html")).toHaveAttribute("lang", "cs");

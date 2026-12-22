@@ -38,7 +38,7 @@ const jsonLd = {
   url: new URL("/", site).href,
   image: new URL(personImage.src, site).href,
   email: `mailto:${PROFILE.email}`,
-  sameAs: [PROFILE.linkedin],
+  sameAs: [PROFILE.linkedin, PROFILE.github],
   knowsLanguage: [
     { "@type": "Language", name: "Czech", alternateName: "cs" },
     { "@type": "Language", name: "Slovak", alternateName: "sk" },

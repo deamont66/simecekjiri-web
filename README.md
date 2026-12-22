@@ -102,7 +102,7 @@ The tests run against the production image because it sends the real CSP and app
 
 ## Deployment (Cloudflare)
 
-The site is served by Cloudflare Workers static assets (free plan) with a minimal Worker (`src/worker.ts`) that runs only for `/` (`run_worker_first: ["/"]`), so every other request is a plain static-asset hit. Cloudflare is connected to the GitHub repository and on every push to `main` runs `npm run build` and `npx wrangler deploy`; other branches get preview URLs. The site is served at https://simecekjiri.cz (`routes` in `wrangler.jsonc`); `www.simecekjiri.cz` is redirected to it by a Redirect Rule in the Cloudflare dashboard (Rules → Redirect Rules). Configuration:
+The site is served by Cloudflare Workers static assets (free plan) with a minimal Worker (`src/worker.ts`) that runs only for `/` (`run_worker_first: ["/"]`), so every other request is a plain static-asset hit. Cloudflare is connected to the GitHub repository and on every push to `main` runs `npm run build` and `npx wrangler deploy`. Only `main` is deployed: builds for other branches are switched off in the Cloudflare dashboard (Workers → simecekjiri-web → Settings → Build → Branch control), and there are no preview URLs (`preview_urls: false`). The site is served at https://simecekjiri.cz (`routes` in `wrangler.jsonc`); `www.simecekjiri.cz` is redirected to it by a Redirect Rule in the Cloudflare dashboard (Rules → Redirect Rules). Configuration:
 
 - `wrangler.jsonc`: Worker name and entry (`src/worker.ts`), `dist/` as the assets folder, `404.html` for missing paths, `/en` → `/en/` redirects;
 - `public/_headers`: security and cache headers (same as `docker/Caddyfile`; `npm test` checks that the CSP strings are identical); they apply to the Czech page the Worker passes through, too;
@@ -147,7 +147,7 @@ TLS is expected to be handled by whatever runs in front of the container.
 
 ### Replace the CV PDF
 
-Copy the new PDF over `public/jiri-simecek-cv.pdf` (keep the file name), then rebuild. To use a different name, also change `cvPath` in `src/i18n/index.ts`.
+The PDF is built from `cv/cv.json` (text), `cv/portrait-cutout.png` and `cv/build_cv.py` (design). Edit the JSON and run `task cv`: it writes `public/jiri-simecek-cv.pdf` and prints the page count (keep it at 2). It runs on the host, not in Docker, because it needs Chrome and the macOS "Avenir Next" font. To use a different file name, also change `cvPath` in `src/i18n/index.ts`.
 
 ### Replace the photo
 

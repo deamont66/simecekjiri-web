@@ -1,7 +1,9 @@
 // Reveals [data-reveal] elements once, as they scroll into view.
 // Only elements below the first screen are hidden, so nothing already painted
 // flickers. Styles are in src/styles/global.css.
-const STAGGER_MS = 70;
+const STAGGER_MS = 45;
+// a long list revealed at once (a fast scroll, a jump) must not keep its last items waiting
+const MAX_DELAY_MS = 180;
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const observer = new IntersectionObserver(
@@ -10,7 +12,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
         .filter((entry) => entry.isIntersecting)
         .forEach((entry, i) => {
           const el = entry.target as HTMLElement;
-          el.style.setProperty("--reveal-delay", `${i * STAGGER_MS}ms`);
+          el.style.setProperty("--reveal-delay", `${Math.min(i * STAGGER_MS, MAX_DELAY_MS)}ms`);
           el.dataset.state = "show";
           observer.unobserve(el);
         });
